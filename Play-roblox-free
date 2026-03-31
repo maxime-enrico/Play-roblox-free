@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <body style="background:black; color:lime; font-family:monospace; text-align:center;">
+
+    <h1 id="texte"></h1>
+
+    <script>
+      let messages = [
+        "Connexion au serveur...",
+        "Accès en cours...",
+        "Contournement du pare-feu...",
+        "Téléchargement des données...",
+        "Accès aux fichiers personnels...",
+        "Envoi des données...",
+        "⚠️ FAKE HACK TERMINÉ ⚠️",
+        "😂 Relax, c’est une blague !"
+      ];
+
+      let index = 0;
+      let charIndex = 0;
+
+      function ecrireMessage() {
+        if(index < messages.length) {
+          let texte = messages[index];
+          document.getElementById("texte").textContent = texte.substring(0, charIndex);
+          charIndex++;
+          if(charIndex <= texte.length) {
+            setTimeout(ecrireMessage, 100);
+          } else {
+            charIndex = 0;
+            index++;
+            setTimeout(ecrireMessage, 500);
+          }
+        }
+      }
+
+      ecrireMessage();
+    </script>
+
+  </body>
+</html>
